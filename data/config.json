@@ -1,0 +1,65 @@
+{
+    "ibm-section": {
+        "name": "IBM Skills Network",
+        "logo": "https://nahuelrodriguez.com/wp-content/plugins/dynamic-certificate-widget/assets/ibm-1.png",
+        "description": "Certificaciones en ciberseguridad, an\u00e1lisis de datos y tecnolog\u00edas IBM.",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/certificado1.jpg",
+        "certificate_image2": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-35.jpg",
+        "certificate_image3": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-37.jpg",
+        "certificate_image4": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-38.jpg"
+    },
+    "tryhackme-section": {
+        "name": "TryHackMe",
+        "logo": "https://nahuelrodriguez.com/wp-content/plugins/dynamic-certificate-widget/assets/THMlogo-gray_scale_824x.webp",
+        "description": "",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/Captura-de-pantalla-2026-01-10-032452.png",
+        "certificate_image2": "",
+        "certificate_image3": "",
+        "certificate_image4": ""
+    },
+    "isc2-section": {
+        "name": "ISC2",
+        "logo": "https://nahuelrodriguez.com/wp-content/plugins/dynamic-certificate-widget/assets/isc2.jpg",
+        "description": "",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/Captura-de-pantalla-2026-01-10-034506.png",
+        "certificate_image2": "",
+        "certificate_image3": "",
+        "certificate_image4": ""
+    },
+    "urcdp-section": {
+        "name": "URCDP",
+        "logo": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/2010613864673546240.png",
+        "description": "",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-41.jpg",
+        "certificate_image2": "",
+        "certificate_image3": "",
+        "certificate_image4": ""
+    },
+    "agesic-section": {
+        "name": "AGESIC",
+        "logo": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/agesic_icon-removebg-preview-1.png",
+        "description": "Certificados de cumplimiento de cursos brindados por Agencia de Gobierno Electr\u00f3nico y Sociedad de la Informaci\u00f3n y del Conocimiento de mi hermoso pais",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-2026-01-12T050828.538.png",
+        "certificate_image2": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-2026-01-12T050912.874.png",
+        "certificate_image3": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-2026-01-12T053400.662.png",
+        "certificate_image4": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-2026-01-12T050718.336.png"
+    },
+    "ceibal-section": {
+        "name": "Ceibal",
+        "logo": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/Logo-ceibal.svg.png",
+        "description": "Introducci\u00f3n a las Ciencias de la Computaci\u00f3n",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/image-2026-01-12T070456.575-1.png",
+        "certificate_image2": "",
+        "certificate_image3": "",
+        "certificate_image4": ""
+    },
+    "utu-section": {
+        "name": "UTU",
+        "logo": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/utub.png",
+        "description": "Titulo de inform\u00e1tica operador PC de UTU",
+        "certificate_image": "https://nahuelrodriguez.com/wp-content/uploads/2026/01/IMG_20260106_114236.png",
+        "certificate_image2": "",
+        "certificate_image3": "",
+        "certificate_image4": ""
+    }
+}

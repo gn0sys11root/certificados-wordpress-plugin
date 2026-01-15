@@ -1,0 +1,184 @@
+/* CSS Adicional para Dynamic Certificate Widget - VERSIÓN MEJORADA */
+/* Corrige superposición, ajusta cercanía y permite encogimiento fluido */
+
+/* --- CONFIGURACIÓN DESKTOP (> 1350px) --- */
+/* Bajamos el breakpoint de 1600px a 1350px para dar "más control" en laptops */
+@media (min-width: 1351px) {
+    
+    /* WIDGET IZQUIERDO (Original - IBM) */
+    #dcw-dynamic-widget {
+        position: absolute !important; 
+        top: 250px !important;
+        
+        /* ANCLAJE SEGURO AL CONTENIDO: */
+        /* Reducido a 465px para "tocar un poquito más la zona del artículo" */
+        /* Deja un gap mínimo pero suficiente para evitar toques con zoom */
+        right: calc(50% + 465px) !important; 
+        left: auto !important;
+        
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        /* ANCHO FLUIDO (Shrink): */
+        /* Se encoge entre 200px y 280px según el ancho de pantalla */
+        width: clamp(200px, 18vw, 280px) !important; 
+        max-width: 280px !important;
+        
+        padding: 20px !important;
+        background-color: #0a0e1a !important; 
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET DERECHO (IBM - Copia) */
+    #dcw-dynamic-widget-right {
+        position: absolute !important;
+        top: 250px !important;
+        
+        /* ANCLAJE SEGURO AL CONTENIDO: */
+        left: calc(50% + 465px) !important;
+        right: auto !important;
+        
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        /* ANCHO FLUIDO */
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        
+        padding: 20px !important;
+        background-color: #0a0e1a !important; 
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET TRYHACKME (Izquierda Abajo) */
+    #dcw-tryhackme-widget {
+        position: absolute !important;
+        top: 1420px !important;
+        
+        /* Mismo anclaje que el widget superior izquierdo */
+        right: calc(50% + 465px) !important; 
+        left: auto !important;
+        
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important; 
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET ISC2 (Izquierda Más Abajo) */
+    #dcw-isc2-widget {
+        position: absolute !important;
+        top: 1850px !important;
+        
+        /* Mismo anclaje */
+        right: calc(50% + 465px) !important; 
+        left: auto !important;
+        
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important; 
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+}
+
+/* --- ESTILOS INTERNOS RESPONSIVOS --- */
+.dcw-widget img.dcw-org-logo, 
+.dcw-content-right img.dcw-org-logo,
+.dcw-content-thm img.dcw-org-logo,
+.dcw-content-isc2 img.dcw-org-logo {
+    /* Ajuste para que el logo se encoja si el widget se encoge */
+    width: 100% !important; 
+    max-width: 180px !important; /* Tope original */
+    height: auto !important;
+    margin: 0 auto 15px !important;
+    display: block !important;
+}
+
+.dcw-org-name {
+    color: #fff !important;
+    font-size: clamp(16px, 1.2vw, 20px) !important; /* Fuente fluida */
+    font-weight: 600 !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+}
+
+.dcw-org-description {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: clamp(12px, 1vw, 14px) !important; /* Fuente fluida */
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+.dcw-cert-image-container {
+    margin-top: 15px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+}
+
+.dcw-cert-image-preview {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: transform 0.2s !important;
+}
+
+.dcw-cert-image-preview:hover {
+    transform: scale(1.03) !important;
+}
+
+/* --- MODO RESPONSIVE / TABLET / LAPTOP PEQUEÑA (768px - 1350px) --- */
+/* En tablets y laptops pequeñas, los widgets se apilan abajo (position: static) */
+@media (max-width: 1350px) {
+    #dcw-dynamic-widget,
+    #dcw-dynamic-widget-right,
+    #dcw-tryhackme-widget,
+    #dcw-isc2-widget {
+        position: static !important; /* Vuelve al flujo normal */
+        width: 100% !important;
+        max-width: 500px !important;
+        margin: 30px auto !important;
+        right: auto !important;
+        left: auto !important;
+        display: block !important;
+    }
+}
+
+/* --- MODO MÓVIL (< 768px) --- */
+/* En celulares, los widgets NO deben aparecer */
+@media (max-width: 768px) {
+    #dcw-dynamic-widget,
+    #dcw-dynamic-widget-right,
+    #dcw-tryhackme-widget,
+    #dcw-isc2-widget {
+        display: none !important;
+    }
+}

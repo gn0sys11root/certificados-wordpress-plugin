@@ -1,0 +1,512 @@
+/* Estilos para el Dynamic Certificate Widget */
+
+/* --- Estilos Base para Widgets --- */
+.dcw-widget {
+    position: fixed;
+    width: 280px;
+    max-width: 280px;
+    padding: 20px;
+    background-color: #0a0e1a;
+    box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+    opacity: 1;
+    display: block;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Posiciones por defecto (Desktop Amplio > 1600px) */
+.dcw-widget-left {
+    left: 175px;
+}
+
+.dcw-widget-right {
+    top: 195px;
+    right: 175px;
+}
+
+/* Ubicaciones Verticales */
+#dcw-dynamic-widget {
+    top: 195px;
+}
+
+/* Widgets secundarios (TryHackMe, ISC2, etc.) */
+.dcw-widget-secondary {
+    top: 1300px;
+    /* Ajustable según necesidad */
+}
+
+.dcw-widget-tertiary {
+    top: 1800px;
+    /* Ajustable según necesidad */
+}
+
+/* Contenido interno */
+.dcw-org-logo {
+    width: 180px;
+    height: auto;
+    margin: 0 auto 15px;
+    display: block;
+    max-width: 90%;
+}
+
+.dcw-org-name {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.dcw-org-description {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Imágenes de certificados */
+.dcw-cert-image-container {
+    margin-top: 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.dcw-cert-image-preview {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s;
+}
+
+.dcw-cert-image-preview:hover {
+    transform: scale(1.03);
+}
+
+/* Mensaje de carga */
+.dcw-loading {
+    text-align: center;
+    padding: 20px 0;
+    color: #fff;
+    font-style: italic;
+}
+
+/* Modal */
+.dcw-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
+}
+
+.dcw-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.dcw-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.dcw-modal-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.dcw-modal-close {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+/* --- Breakpoint Principal: Laptop y Pantallas Menores (1600px) --- */
+/* Cambiamos de Fixed lateral a contenido estático/apilado */
+@media (max-width: 1600px) {
+    .dcw-widget {
+        position: static;
+        /* Ya no flota fijo */
+        width: 100%;
+        max-width: 600px;
+        /* Ancho máximo razonable para lectura */
+        margin: 20px auto;
+        /* Centrado */
+        display: block;
+    }
+
+    #dcw-dynamic-widget,
+    .dcw-widget-right,
+    .dcw-widget-secondary,
+    .dcw-widget-tertiary {
+        top: auto;
+        left: auto;
+        right: auto;
+    }
+
+    .dcw-modal-close {
+        top: -30px;
+        right: -10px;
+    }
+}
+
+/* CSS Adicional para Dynamic Certificate Widget - VERSIÓN MEJORADA */
+/* Corrige superposición, ajusta cercanía y permite encogimiento fluido */
+
+/* --- CONFIGURACIÓN DESKTOP (> 1350px) --- */
+/* Bajamos el breakpoint de 1600px a 1350px para dar "más control" en laptops */
+@media (min-width: 1351px) {
+
+    /* WIDGET IZQUIERDO (Original - IBM) */
+    #dcw-dynamic-widget {
+        position: absolute !important;
+        top: 250px !important;
+
+        /* ANCLAJE SEGURO AL CONTENIDO: */
+        /* Reducido a 465px para "tocar un poquito más la zona del artículo" */
+        /* Deja un gap mínimo pero suficiente para evitar toques con zoom */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        /* ANCHO FLUIDO (Shrink): */
+        /* Se encoge entre 200px y 280px según el ancho de pantalla */
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET DERECHO (IBM - Copia) */
+    #dcw-dynamic-widget-right {
+        position: absolute !important;
+        top: 250px !important;
+
+        /* ANCLAJE SEGURO AL CONTENIDO: */
+        left: calc(50% + 465px) !important;
+        right: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        /* ANCHO FLUIDO */
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET TRYHACKME (Izquierda Abajo) */
+    #dcw-tryhackme-widget {
+        position: absolute !important;
+        top: 1450px !important;
+        /* Ajustado: Bajado desde 1300px para acercar al título */
+
+        /* Mismo anclaje que el widget superior izquierdo */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET ISC2 (Izquierda Más Abajo) */
+    #dcw-isc2-widget {
+        position: absolute !important;
+        top: 1850px !important;
+
+        /* Mismo anclaje */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET URCDP (Aún más abajo) */
+    #dcw-urcdp-widget {
+        position: absolute !important;
+        top: 2250px !important;
+        /* Ajustado para alinear con el título */
+
+        /* Mismo anclaje seguro */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET AGESIC (Debajo de URCDP) */
+    #dcw-agesic-widget {
+        position: absolute !important;
+        top: 2650px !important;
+        /* Estimado: 2250 + 400 */
+
+        /* Mismo anclaje seguro */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET AGESIC DERECHA (Imágenes 3 y 4) */
+    #dcw-agesic-widget-right {
+        position: absolute !important;
+        top: 2650px !important;
+        /* Misma altura que el izquierdo */
+
+        /* ANCLAJE DERECHO */
+        left: calc(50% + 465px) !important;
+        right: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET CEIBAL (Debajo de AGESIC - Ajustado por texto largo) */
+    #dcw-ceibal-widget {
+        position: absolute !important;
+        top: 3800px !important;
+        /* Ajustado: Subido 100px para evitar footer */
+
+        /* Mismo anclaje seguro */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+
+    /* WIDGET UTU (Debajo de Ceibal) */
+    #dcw-utu-widget {
+        position: absolute !important;
+        top: 4200px !important;
+        /* Ajustado: Subido 100px para evitar footer */
+
+        /* Mismo anclaje seguro */
+        right: calc(50% + 465px) !important;
+        left: auto !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: block !important;
+        pointer-events: auto !important;
+
+        width: clamp(200px, 18vw, 280px) !important;
+        max-width: 280px !important;
+        padding: 20px !important;
+        background-color: #0a0e1a !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 40, 0.2) !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        z-index: 100 !important;
+    }
+}
+
+/* --- ESTILOS INTERNOS RESPONSIVOS --- */
+.dcw-widget img.dcw-org-logo,
+.dcw-content-right img.dcw-org-logo,
+.dcw-content-thm img.dcw-org-logo,
+.dcw-content-isc2 img.dcw-org-logo,
+.dcw-content-urcdp img.dcw-org-logo,
+.dcw-content-urcdp img.dcw-org-logo,
+.dcw-content-agesic img.dcw-org-logo,
+.dcw-content-agesic-right img.dcw-org-logo,
+.dcw-content-ceibal img.dcw-org-logo,
+.dcw-content-utu img.dcw-org-logo {
+    /* Ajuste para que el logo se encoja si el widget se encoge */
+    width: 100% !important;
+    max-width: 180px !important;
+    /* Tope original */
+    height: auto !important;
+    margin: 0 auto 15px !important;
+    display: block !important;
+}
+
+.dcw-org-name {
+    color: #fff !important;
+    font-size: clamp(16px, 1.2vw, 20px) !important;
+    /* Fuente fluida */
+    font-weight: 600 !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+}
+
+.dcw-org-description {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: clamp(12px, 1vw, 14px) !important;
+    /* Fuente fluida */
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+.dcw-cert-image-container {
+    margin-top: 15px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+}
+
+.dcw-cert-image-preview {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: transform 0.2s !important;
+}
+
+.dcw-cert-image-preview:hover {
+    transform: scale(1.03) !important;
+}
+
+/* --- MODO RESPONSIVE / TABLET / LAPTOP PEQUEÑA (768px - 1350px) --- */
+/* En tablets y laptops pequeñas, los widgets se apilan abajo (position: static) */
+@media (max-width: 1350px) {
+
+    #dcw-dynamic-widget,
+    #dcw-dynamic-widget-right,
+    #dcw-tryhackme-widget,
+    #dcw-isc2-widget,
+    #dcw-urcdp-widget,
+    #dcw-tryhackme-widget,
+    #dcw-isc2-widget,
+    #dcw-urcdp-widget,
+    #dcw-agesic-widget,
+    #dcw-agesic-widget-right,
+    #dcw-ceibal-widget,
+    #dcw-utu-widget {
+        position: static !important;
+        /* Vuelve al flujo normal */
+        width: 100% !important;
+        max-width: 500px !important;
+        margin: 30px auto !important;
+        right: auto !important;
+        left: auto !important;
+        display: block !important;
+    }
+}
+
+/* --- MODO MÓVIL (< 768px) --- */
+/* En celulares, los widgets NO deben aparecer */
+@media (max-width: 768px) {
+
+    #dcw-dynamic-widget,
+    #dcw-dynamic-widget-right,
+    #dcw-tryhackme-widget,
+    #dcw-isc2-widget,
+    #dcw-urcdp-widget,
+    #dcw-isc2-widget,
+    #dcw-urcdp-widget,
+    #dcw-agesic-widget,
+    #dcw-agesic-widget-right,
+    #dcw-ceibal-widget,
+    #dcw-utu-widget {
+        display: none !important;
+    }
+}
